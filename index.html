@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TechniTech — TTI | Technology & Information</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;600;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-900: #0b1220;
+      --bg-800: #06121a;
+      --card: #07121a;
+      --accent: #06b6d4;
+      --accent-2: #38b6ff;
+      --muted: #9fbfce;
+    }
+
+    html[lang="ar"] {
+      direction: rtl;
+    }
+
+    body {
+      background: var(--bg-900);
+      color: #cbd5e1;
+      font-family: 'Inter', system-ui, Arial;
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Cairo', 'Inter', system-ui;
+    }
+
+    .page-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .rtl\:text-right {
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body class="page-bg antialiased" id="pageBody" data-lang="en" lang="en">
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div
+        class="w-14 h-14 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#0ea5ff] to-[#0b82ff] shadow-lg">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="white" opacity="0.04"></rect>
+          <rect x="6" y="6" width="12" height="12" rx="2" stroke="#021627" stroke-width="1.5" fill="transparent"></rect>
+          <path d="M9.5 12.2l2 1.6 3-4.5" stroke="#021627" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </div>
+
+      <div>
+        <div id="brandTitle" class="text-2xl font-extrabold text-white leading-tight">TechniTech <span
+            class="text-[#38b6ff]">TTI</span></div>
+        <div id="brandTag" class="text-xs text-gray-400" data-i18n="brandTag">TechniTech — Technology &amp; Information
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop nav -->
+    <nav id="mainNav" class="hidden md:flex gap-6 items-center text-sm text-gray-300">
+      <a href="#services" class="nav-link hover:text-white transition" data-i18n="nav0">Services</a>
+      <a href="#portfolio" class="nav-link hover:text-white transition" data-i18n="nav1">Portfolio</a>
+      <a href="#about" class="nav-link hover:text-white transition" data-i18n="nav2">About</a>
+      <a href="#contact" class="nav-link hover:text-white transition" data-i18n="nav3">Contact</a>
+      <a id="getStartedBtn" href="#contact"
+        class="ml-4 px-4 py-2 bg-[#06b6d4] text-[#021627] rounded-md font-semibold hover:opacity-95 transition"
+        data-i18n="ctaPrimary">Get Started</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button id="langToggle" aria-label="Toggle language"
+        class="px-3 py-2 rounded-md border border-gray-700 text-sm bg-[#06121a] hover:bg-[#0a1a25] transition">AR</button>
+
+      <div class="md:hidden">
+        <button id="menuBtn" class="p-2 rounded-md bg-[#06121a] border border-gray-800">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="#9aa9b3" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav panel -->
+  <div id="mobileNav" class="md:hidden max-w-7xl mx-auto px-6 hidden">
+    <div class="mt-4 p-4 rounded-lg bg-[#06121a] border border-gray-800 flex flex-col gap-2 text-gray-300">
+      <a href="#services" data-i18n="nav0" class="py-2">Services</a>
+      <a href="#portfolio" data-i18n="nav1" class="py-2">Portfolio</a>
+      <a href="#about" data-i18n="nav2" class="py-2">About</a>
+      <a href="#contact" data-i18n="nav3" class="py-2">Contact</a>
+      <a href="#contact" class="mt-2 py-2 text-center bg-[#06b6d4] text-[#021627] rounded-md font-semibold"
+        data-i18n="ctaPrimary">Get Started</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main class="max-w-7xl mx-auto px-6 py-12 lg:py-20 flex flex-col lg:flex-row items-center gap-12">
+    <div class="flex-1">
+      <h1 id="heroTitle" class="text-4xl md:text-5xl font-extrabold text-white leading-tight"
+        data-i18n-html="heroTitle">Empowering <span class="text-[#38b6ff]">Technology</span> &amp; <span
+          class="text-[#b3e6ff]">Information</span> Solutions</h1>
+      <p id="heroDesc" class="mt-6 text-gray-300 max-w-xl" data-i18n="heroDesc">We build scalable web & mobile
+        applications, secure cloud systems and tailored IT services to accelerate your business. Design-driven,
+        performance-focused.</p>
+
+      <div class="mt-8 flex gap-4">
+        <a id="ctaPrimary" href="#contact"
+          class="inline-flex items-center gap-2 bg-[#06b6d4] text-[#021627] px-5 py-3 rounded-md font-semibold shadow hover:shadow-lg hover:-translate-y-0.5 transition"
+          data-i18n="ctaPrimary">Get Started</a>
+        <a id="ctaSecondary" href="#portfolio"
+          class="inline-flex items-center gap-2 border border-gray-700 px-5 py-3 rounded-md text-gray-200 hover:border-gray-500 hover:-translate-y-0.5 transition"
+          data-i18n="ctaSecondary">View Portfolio</a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-gray-400">
+        <div class="p-3 bg-[#05121a] rounded-md hover:shadow-lg transition">
+          <div data-i18n="stat0">Projects Delivered</div>
+          <div class="text-white text-lg font-semibold" data-i18n="stat0val">120+</div>
+        </div>
+        <div class="p-3 bg-[#05121a] rounded-md hover:shadow-lg transition">
+          <div data-i18n="stat1">Years Experience</div>
+          <div class="text-white text-lg font-semibold" data-i18n="stat1val">7</div>
+        </div>
+        <div class="p-3 bg-[#05121a] rounded-md hover:shadow-lg transition">
+          <div data-i18n="stat2">Clients Worldwide</div>
+          <div class="text-white text-lg font-semibold" data-i18n="stat2val">46</div>
+        </div>
+        <div class="p-3 bg-[#05121a] rounded-md hover:shadow-lg transition">
+          <div data-i18n="stat3">Support 24/7</div>
+          <div class="text-white text-lg font-semibold" data-i18n="stat3val">Yes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right mockup/card with feature buttons that change the image -->
+    <div class="flex-1 w-full max-w-lg relative">
+      <div class="bg-gradient-to-b from-[#07121a] to-[#041018] rounded-2xl p-6 shadow-2xl border border-gray-800">
+        <div id="mockupArea"
+          class="w-full h-56 bg-[#071a23] rounded-lg flex items-center justify-center text-[#9fbfce] overflow-hidden">
+          <!-- default SVG -->
+          <svg id="mockupSVG" width="100%" height="100%" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="#06202a" rx="8" />
+            <g fill="#9fbfce" opacity="0.9">
+              <rect x="40" y="40" width="180" height="180" rx="12"></rect>
+              <rect x="250" y="50" width="300" height="40" rx="8"></rect>
+              <rect x="250" y="110" width="300" height="40" rx="8"></rect>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mt-6 grid grid-cols-4 gap-4">
+          <button
+            class="featureBtn p-4 bg-[#031017] rounded-md hover:bg-[#04202a] transition transform hover:-translate-y-1 shadow text-sm"
+            data-img="0" data-i18n="feat0">Feature A</button>
+          <button
+            class="featureBtn p-4 bg-[#031017] rounded-md hover:bg-[#04202a] transition transform hover:-translate-y-1 shadow text-sm"
+            data-img="1" data-i18n="feat1">Feature B</button>
+          <button
+            class="featureBtn p-4 bg-[#031017] rounded-md hover:bg-[#04202a] transition transform hover:-translate-y-1 shadow text-sm"
+            data-img="2" data-i18n="feat2">Feature C</button>
+          <button
+            class="featureBtn p-4 bg-[#031017] rounded-md hover:bg-[#04202a] transition transform hover:-translate-y-1 shadow text-sm"
+            data-img="3" data-i18n="feat3">Feature D</button>
+        </div>
+      </div>
+
+      <div
+        class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-gradient-to-br from-[#0ea5ff]/20 to-[#7dd3fc]/10 blur-xl pointer-events-none">
+      </div>
+    </div>
+  </main>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto px-6 py-12">
+    <h2 class="text-2xl text-white font-bold" data-i18n="servicesTitle">Our Services</h2>
+    <p class="mt-2 text-gray-400 max-w-2xl" data-i18n="servicesDesc">We provide full-cycle software development and IT
+      services tailored to your needs.</p>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article
+        class="p-6 rounded-xl bg-[#06121a] border border-gray-800 hover:shadow-xl transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-md bg-[#052a36] flex items-center justify-center mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h18" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold" data-i18n="svc0.title">Web Development</h3>
+        <p class="mt-2 text-gray-400 text-sm" data-i18n="svc0.desc">Modern, responsive web apps for businesses of all
+          sizes.</p>
+        <a class="mt-4 inline-block text-[#38b6ff] text-sm font-medium" href="#contact" data-i18n="learnMore">Learn more
+          →</a>
+      </article>
+
+      <article
+        class="p-6 rounded-xl bg-[#06121a] border border-gray-800 hover:shadow-xl transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-md bg-[#052a36] flex items-center justify-center mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16v10H4z" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold" data-i18n="svc1.title">Mobile Apps</h3>
+        <p class="mt-2 text-gray-400 text-sm" data-i18n="svc1.desc">iOS & Android native & cross-platform solutions.</p>
+        <a class="mt-4 inline-block text-[#38b6ff] text-sm font-medium" href="#contact" data-i18n="learnMore">Learn more
+          →</a>
+      </article>
+
+      <article
+        class="p-6 rounded-xl bg-[#06121a] border border-gray-800 hover:shadow-xl transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-md bg-[#052a36] flex items-center justify-center mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold" data-i18n="svc2.title">UI / UX Design</h3>
+        <p class="mt-2 text-gray-400 text-sm" data-i18n="svc2.desc">User-first interfaces, prototypes & design systems.
+        </p>
+        <a class="mt-4 inline-block text-[#38b6ff] text-sm font-medium" href="#contact" data-i18n="learnMore">Learn more
+          →</a>
+      </article>
+
+      <article
+        class="p-6 rounded-xl bg-[#06121a] border border-gray-800 hover:shadow-xl transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-md bg-[#052a36] flex items-center justify-center mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v18" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold" data-i18n="svc3.title">Cloud & DevOps</h3>
+        <p class="mt-2 text-gray-400 text-sm" data-i18n="svc3.desc">Scalable architecture, CI/CD & reliable deployments.
+        </p>
+        <a class="mt-4 inline-block text-[#38b6ff] text-sm font-medium" href="#contact" data-i18n="learnMore">Learn more
+          →</a>
+      </article>
+
+      <article
+        class="p-6 rounded-xl bg-[#06121a] border border-gray-800 hover:shadow-xl transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-md bg-[#052a36] flex items-center justify-center mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16v10H4z" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold" data-i18n="svc4.title">Cyber Security</h3>
+        <p class="mt-2 text-gray-400 text-sm" data-i18n="svc4.desc">Threat assessment, penetration testing & monitoring.
+        </p>
+        <a class="mt-4 inline-block text-[#38b6ff] text-sm font-medium" href="#contact" data-i18n="learnMore">Learn more
+          →</a>
+      </article>
+
+      <article
+        class="p-6 rounded-xl bg-[#06121a] border border-gray-800 hover:shadow-xl transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-md bg-[#052a36] flex items-center justify-center mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h18" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold" data-i18n="svc5.title">IT Support</h3>
+        <p class="mt-2 text-gray-400 text-sm" data-i18n="svc5.desc">Managed services, maintenance & SLA-driven support.
+        </p>
+        <a class="mt-4 inline-block text-[#38b6ff] text-sm font-medium" href="#contact" data-i18n="learnMore">Learn more
+          →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Portfolio (now explicit and translatable) -->
+  <section id="portfolio" class="max-w-7xl mx-auto px-6 py-12">
+    <h2 class="text-2xl text-white font-bold" data-i18n="portfolioTitle">Portfolio</h2>
+    <p class="mt-2 text-gray-400" data-i18n="portfolioDesc">Selected projects that show our craft and impact.</p>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="rounded-lg overflow-hidden bg-[#06121a] border border-gray-800">
+        <div class="h-40 bg-[#071a23] flex items-center justify-center text-[#9fbfce]" data-i18n="proj0.img">Project
+          Mockup</div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold" data-i18n="proj0.title">E-commerce Platform</h3>
+          <p class="mt-2 text-gray-400 text-sm" data-i18n="proj0.desc">Scalable platform with payments and CMS.</p>
+        </div>
+      </div>
+
+      <div class="rounded-lg overflow-hidden bg-[#06121a] border border-gray-800">
+        <div class="h-40 bg-[#071a23] flex items-center justify-center text-[#9fbfce]" data-i18n="proj1.img">Project
+          Mockup</div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold" data-i18n="proj1.title">Fintech Dashboard</h3>
+          <p class="mt-2 text-gray-400 text-sm" data-i18n="proj1.desc">Real-time analytics and reporting tools.</p>
+        </div>
+      </div>
+
+      <div class="rounded-lg overflow-hidden bg-[#06121a] border border-gray-800">
+        <div class="h-40 bg-[#071a23] flex items-center justify-center text-[#9fbfce]" data-i18n="proj2.img">Project
+          Mockup</div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold" data-i18n="proj2.title">Mobile Marketplace</h3>
+          <p class="mt-2 text-gray-400 text-sm" data-i18n="proj2.desc">High-performance native apps for users.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <a href="#contact" class="inline-block px-6 py-3 rounded-md bg-[#06b6d4] text-[#021627] font-semibold"
+        data-i18n="viewAll">View All Projects</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-7xl mx-auto px-6 py-12">
+    <h2 class="text-2xl text-white font-bold" data-i18n="contactTitle">Contact Us</h2>
+    <p class="mt-2 text-gray-400 max-w-2xl" data-i18n="contactDesc">Tell us about your project or request a quote. We'll
+      get back to you within one business day.</p>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <form id="contactForm" class="space-y-4 p-6 bg-[#06121a] rounded-lg border border-gray-800"
+        onsubmit="submitContact(event)">
+        <div>
+          <label class="text-sm text-gray-300" data-i18n="labelName">Name</label>
+          <input id="name" required
+            class="mt-1 w-full px-3 py-2 rounded-md bg-[#031017] border border-gray-700 text-gray-200 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-sm text-gray-300" data-i18n="labelEmail">Email</label>
+          <input id="email" type="email" required
+            class="mt-1 w-full px-3 py-2 rounded-md bg-[#031017] border border-gray-700 text-gray-200 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-sm text-gray-300" data-i18n="labelMessage">Message</label>
+          <textarea id="message" rows="5" required
+            class="mt-1 w-full px-3 py-2 rounded-md bg-[#031017] border border-gray-700 text-gray-200 focus:outline-none"></textarea>
+        </div>
+        <div>
+          <button id="sendBtn" type="submit" class="px-4 py-3 bg-[#06b6d4] text-[#021627] rounded-md font-semibold"
+            data-i18n="sendBtn">Send Message</button>
+        </div>
+        <p id="formMsg" class="text-sm text-green-400 hidden">Thanks! We'll contact you soon.</p>
+      </form>
+
+      <div class="p-6 bg-[#06121a] rounded-lg border border-gray-800">
+        <h3 class="text-white font-semibold" data-i18n="getInTouch">Get in touch</h3>
+        <p class="mt-3 text-gray-300">Email: <a href="mailto:info@technitech.example"
+            class="text-[#38b6ff]">info@technitech.example</a></p>
+        <p class="mt-1 text-gray-300">Phone: <a href="tel:+201234567890" class="text-[#38b6ff]">+20 123 456 7890</a></p>
+        <p class="mt-4 text-gray-300" data-i18n="followUs">Follow us:</p>
+        <div class="mt-2 flex gap-3">
+          <a class="px-3 py-2 bg-[#031017] rounded-md">LinkedIn</a>
+          <a class="px-3 py-2 bg-[#031017] rounded-md">Twitter</a>
+          <a class="px-3 py-2 bg-[#031017] rounded-md">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-6 py-8 text-gray-400">
+    <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div id="footerText" data-i18n="footer">© TechniTech TTI — Technology &amp; Information</div>
+      <div class="text-sm">Designed with ♥ for modern businesses</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn?.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    // Feature SVGs
+    const featureSVGs = [
+      `<svg width="100%" height="100%" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" fill="#072733" rx="8"/>
+      <g fill="#9fbfce" opacity="0.95">
+        <rect x="40" y="40" width="180" height="180" rx="12"></rect>
+        <rect x="250" y="50" width="300" height="40" rx="8"></rect>
+        <rect x="250" y="110" width="300" height="40" rx="8"></rect>
+      </g>
+    </svg>`,
+      `<svg width="100%" height="100%" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" fill="#0b2230" rx="8"/>
+      <g fill="#bfe9ff" opacity="0.95">
+        <circle cx="120" cy="150" r="70"></circle>
+        <rect x="240" y="40" width="320" height="200" rx="12"></rect>
+      </g>
+    </svg>`,
+      `<svg width="100%" height="100%" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" fill="#05232b" rx="8"/>
+      <g fill="#9fbfce" opacity="0.95">
+        <path d="M80 230 L170 80 L260 230 Z"></path>
+        <rect x="300" y="40" width="260" height="200" rx="10"></rect>
+      </g>
+    </svg>`,
+      `<svg width="100%" height="100%" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" fill="#02272f" rx="8"/>
+      <g fill="#9fbfce" opacity="0.95">
+        <rect x="50" y="50" width="120" height="200" rx="10"></rect>
+        <rect x="200" y="80" width="340" height="140" rx="10"></rect>
+        <circle cx="500" cy="220" r="20"></circle>
+      </g>
+    </svg>`
+    ];
+
+    // Feature button behavior and active style
+    document.querySelectorAll('.featureBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-img') || 0);
+        document.getElementById('mockupArea').innerHTML = featureSVGs[idx];
+        document.querySelectorAll('.featureBtn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-[#06b6d4]'));
+        btn.classList.add('ring-2', 'ring-offset-2', 'ring-[#06b6d4]');
+      });
+    });
+
+    // TRANSLATIONS
+    const TEXTS = {
+      en: {
+        nav0: 'Services', nav1: 'Portfolio', nav2: 'About', nav3: 'Contact',
+        brandTag: 'TechniTech — Technology & Information',
+        heroTitle: 'Empowering <span class="text-[#38b6ff]">Technology</span> &amp; <span class="text-[#b3e6ff]">Information</span> Solutions',
+        heroDesc: 'We build scalable web & mobile applications, secure cloud systems and tailored IT services to accelerate your business. Design-driven, performance-focused.',
+        ctaPrimary: 'Get Started', ctaSecondary: 'View Portfolio',
+        stat0: 'Projects Delivered', stat0val: '120+',
+        stat1: 'Years Experience', stat1val: '7',
+        stat2: 'Clients Worldwide', stat2val: '46',
+        stat3: 'Support 24/7', stat3val: 'Yes',
+        feat0: 'Feature A', feat1: 'Feature B', feat2: 'Feature C', feat3: 'Feature D',
+        servicesTitle: 'Our Services', servicesDesc: 'We provide full-cycle software development and IT services tailored to your needs.',
+        svc0: { title: 'Web Development', desc: 'Modern, responsive web apps for businesses of all sizes.' },
+        svc1: { title: 'Mobile Apps', desc: 'iOS & Android native & cross-platform solutions.' },
+        svc2: { title: 'UI / UX Design', desc: 'User-first interfaces, prototypes & design systems.' },
+        svc3: { title: 'Cloud & DevOps', desc: 'Scalable architecture, CI/CD & reliable deployments.' },
+        svc4: { title: 'Cyber Security', desc: 'Threat assessment, penetration testing & monitoring.' },
+        svc5: { title: 'IT Support', desc: 'Managed services, maintenance & SLA-driven support.' },
+        learnMore: 'Learn more →',
+        portfolioTitle: 'Portfolio', portfolioDesc: 'Selected projects that show our craft and impact.',
+        proj0: { img: 'Project Mockup', title: 'E-commerce Platform', desc: 'Scalable platform with payments and CMS.' },
+        proj1: { img: 'Project Mockup', title: 'Fintech Dashboard', desc: 'Real-time analytics and reporting tools.' },
+        proj2: { img: 'Project Mockup', title: 'Mobile Marketplace', desc: 'High-performance native apps for users.' },
+        viewAll: 'View All Projects',
+        contactTitle: 'Contact Us', contactDesc: "Tell us about your project or request a quote. We'll get back to you within one business day.",
+        labelName: 'Name', labelEmail: 'Email', labelMessage: 'Message', sendBtn: 'Send Message',
+        getInTouch: 'Get in touch', followUs: 'Follow us:',
+        footer: '© TechniTech TTI — Technology & Information'
+      },
+      ar: {
+        nav0: 'الخدمات', nav1: 'الأعمال', nav2: 'من نحن', nav3: 'تواصل',
+        brandTag: 'تقني تك — للتكنولوجيا والمعلومات',
+        heroTitle: 'نقدّم حلول <span class="text-[#38b6ff]">التكنولوجيا</span> و<span class="text-[#b3e6ff]">المعلومات</span> المتكاملة',
+        heroDesc: 'نطوّر تطبيقات ويب وموبايل قابلة للتوسع، وأنظمة سحابية آمنة، وحلول تكنولوجيا معلومات مصممة لتسريع عملك.',
+        ctaPrimary: 'ابدأ الآن', ctaSecondary: 'عرض الأعمال',
+        stat0: 'المشاريع المنفذة', stat0val: '120+',
+        stat1: 'سنوات الخبرة', stat1val: '7',
+        stat2: 'عملاء حول العالم', stat2val: '46',
+        stat3: 'دعم 24/7', stat3val: 'نعم',
+        feat0: 'الميزة أ', feat1: 'الميزة ب', feat2: 'الميزة ج', feat3: 'الميزة د',
+        servicesTitle: 'خدماتنا', servicesDesc: 'نوفر تطوير برامج شامل وخدمات تكنولوجيا معلومات مخصصة لاحتياجاتك.',
+        svc0: { title: 'تطوير ويب', desc: 'تطبيقات ويب متجاوبة وعصرية لجميع الأعمال.' },
+        svc1: { title: 'تطبيقات موبايل', desc: 'حلول iOS & Android أصلية وعبر المنصات.' },
+        svc2: { title: 'تصميم UI/UX', desc: 'واجهات مستخدم متمحورة حول المستخدم ونماذج أولية.' },
+        svc3: { title: 'السحابة & DevOps', desc: 'هندسة قابلة للتوسع وCI/CD ونشر موثوق.' },
+        svc4: { title: 'أمن المعلومات', desc: 'تقييم تهديدات، اختبار اختراق ومراقبة.' },
+        svc5: { title: 'دعم تقني', desc: 'خدمات مُدارة وصيانة وفق SLA.' },
+        learnMore: 'المزيد →',
+        portfolioTitle: 'الأعمال', portfolioDesc: 'مشاريع مختارة تظهر مهارتنا وتأثيرنا.',
+        proj0: { img: 'نموذج مشروع', title: 'منصة تجارة إلكترونية', desc: 'منصة قابلة للتوسع مع بوابات دفع ونظام إدارة محتوى.' },
+        proj1: { img: 'نموذج مشروع', title: 'لوحة تحكم مالية', desc: 'أدوات تحليل وتقارير وقتية.' },
+        proj2: { img: 'نموذج مشروع', title: 'سوق موبايل', desc: 'تطبيقات أصلية بأداء عالي للمستخدمين.' },
+        viewAll: 'عرض كل المشاريع',
+        contactTitle: 'تواصل معنا', contactDesc: 'أخبرنا عن مشروعك أو اطلب عرض سعر. سوف نعاود التواصل خلال يوم عمل واحد.',
+        labelName: 'الاسم', labelEmail: 'البريد الإلكتروني', labelMessage: 'الرسالة', sendBtn: 'أرسل الرسالة',
+        getInTouch: 'تواصل معنا', followUs: 'تابعنا:',
+        footer: '© تقني تك TTI — للتكنولوجيا والمعلومات'
+      }
+    };
+
+    // setLanguage by data-i18n keys (handles text and html)
+    function setLanguage(lang) {
+      document.documentElement.lang = lang === 'ar' ? 'ar' : 'en';
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('pageBody').setAttribute('data-lang', lang);
+
+      // Replace simple text/html fields
+      const dict = TEXTS[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (!key) return;
+        // primitive values like 'svc0.title' need nested lookup
+        const value = key.split('.').reduce((o, k) => o && o[k] !== undefined ? o[k] : undefined, dict);
+        if (value !== undefined) el.innerText = value;
+      });
+      // elements that need HTML (rich)
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (!key) return;
+        const value = key.split('.').reduce((o, k) => o && o[k] !== undefined ? o[k] : undefined, dict);
+        if (value !== undefined) el.innerHTML = value;
+      });
+
+      // Special handling for nested service titles/descs, project fields, stats values, feature buttons
+      // Services
+      for (let i = 0; i < 6; i++) {
+        const svcKey = `svc${i}`;
+        const svc = dict[svcKey];
+        if (svc) {
+          const t = document.querySelector(`[data-i18n="${svcKey}.title"]`);
+          const d = document.querySelector(`[data-i18n="${svcKey}.desc"]`);
+          if (t) t.innerText = svc.title;
+          if (d) d.innerText = svc.desc;
+        }
+      }
+      // Projects
+      for (let i = 0; i < 3; i++) {
+        const p = dict[`proj${i}`];
+        if (p) {
+          const title = document.querySelector(`[data-i18n="proj${i}.title"]`);
+          const desc = document.querySelector(`[data-i18n="proj${i}.desc"]`);
+          const img = document.querySelector(`[data-i18n="proj${i}.img"]`);
+          if (title) title.innerText = p.title;
+          if (desc) desc.innerText = p.desc;
+          if (img) img.innerText = p.img;
+        }
+      }
+      // stats numeric/text values
+      for (let s = 0; s < 4; s++) {
+        const valKey = `stat${s}val`;
+        const labelKey = `stat${s}`;
+        const v = dict[valKey];
+        if (v !== undefined) {
+          const elv = document.querySelector(`[data-i18n="${valKey}"]`);
+          if (elv) elv.innerText = v;
+        }
+        const elL = document.querySelector(`[data-i18n="${labelKey}"]`);
+        if (elL && dict[labelKey]) elL.innerText = dict[labelKey];
+      }
+      // feature buttons (feat0..feat3)
+      for (let f = 0; f < 4; f++) {
+        const b = document.querySelector(`.featureBtn[data-img="${f}"]`);
+        const key = `feat${f}`;
+        if (b && dict[key]) b.innerText = dict[key];
+      }
+      // nav links already handled by data-i18n attribute earlier
+
+      // update some other labeled elements that were plain:
+      const footer = document.querySelector('[data-i18n="footer"]');
+      if (footer) footer.innerText = dict.footer;
+    }
+
+    // initialize language
+    let currentLang = 'en';
+    setLanguage(currentLang);
+
+    // language toggle button
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      setLanguage(currentLang);
+      langToggle.innerText = currentLang === 'ar' ? 'EN' : 'AR';
+      // small visual tweak: flip layout if RTL (optional)
+      document.querySelectorAll('.rtl\\:text-right').forEach(el => {
+        if (currentLang === 'ar') el.classList.add('text-right'); else el.classList.remove('text-right');
+      });
+    });
+
+    // Contact form (no backend)
+    function submitContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) return;
+      const msg = document.getElementById('formMsg');
+      msg.classList.remove('hidden');
+      msg.textContent = currentLang === 'ar' ? `شكرًا ${name.split(' ')[0] || ''}! تم استلام رسالتك.` : `Thanks, ${name.split(' ')[0] || ''}! We received your message.`;
+      e.target.reset();
+      setTimeout(() => msg.classList.add('hidden'), 6000);
+    }
+    window.submitContact = submitContact;
+
+    // set first feature active
+    setTimeout(() => {
+      const firstBtn = document.querySelector('.featureBtn[data-img="0"]');
+      if (firstBtn) firstBtn.click();
+    }, 150);
+
+    // smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!mobileNav.classList.contains('hidden')) mobileNav.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
